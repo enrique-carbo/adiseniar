@@ -6,6 +6,7 @@ import {
   projectAtopicaClinimetria,
   projectBlogSaludAstro,
   projectFichioHce,
+  projectGastarApp,
   projectMedicinaEstiloVida,
   projectMindskinWeb,
   projectRustTauriDesktop,
@@ -154,6 +155,25 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     image: projectRustTauriDesktop,
     imageAlt:
       'Monitor de estudio mostrando interfaz de aplicación de escritorio construida con Rust y Tauri',
+  },
+  {
+    id: 'gastar-offline',
+    title: 'GASTAR — Gestor de Gastos Personales Offline-First',
+    category: 'Escritorio Rust',
+    year: '2026',
+    summary:
+      'Aplicación de escritorio y móvil para ordenar finanzas personales por libros, árbol de cuentas y asientos con dirección. Sin nube, sin cuentas de usuario y con base SQLCipher cifrada por contraseña maestra.',
+    challenge:
+      'Las apps de gastos típicas obligan a crear una cuenta, subir datos financieros a servidores ajenos y anotar montos con signos ambiguos en planillas que nunca terminan.',
+    solution:
+      'Cliente Tauri en Rust sobre SQLite cifrado con SQLCipher (clave derivada con Argon2id), modelo de asientos origen → destino con monto siempre positivo, multi-moneda por libro y backups ZIP cifrados con AES-256-GCM y restauración transaccional.',
+    outcome:
+      'Privacidad por arquitectura: cero servidores y cero telemetría, bloqueo inmediato que descarta la clave en memoria, cambio de contraseña sin re-cifrar en vivo y builds de Linux, Windows y Android desde CI.',
+    stack: ['Rust', 'Tauri', 'SQLCipher', 'TypeScript', 'Tailwind CSS'],
+    liveUrl: 'https://gastar.com.ar/',
+    liveLabel: 'Visitar gastar.com.ar',
+    image: projectGastarApp,
+    imageAlt: 'Panel de resumen de GASTAR con ingresos, gastos y árbol de saldos por cuenta',
   },
   {
     id: 'docker-cloud-cluster',

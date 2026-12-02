@@ -11,6 +11,7 @@ export {default as serviceDockerInfra} from './images/service_docker_infra.jpg';
 export {default as projectAtopicaClinimetria} from './images/project_atopica_clinimetria_1795465474956.jpg';
 export {default as projectBlogSaludAstro} from './images/project_blog_salud_astro_1795465572395.jpg';
 export {default as projectFichioHce} from './images/project_fichio_hce_1795466080207.jpg';
+export {default as projectGastarApp} from './images/project_gastar_app.jpg';
 export {default as projectMedicinaEstiloVida} from './images/project_medicina_estilo_vida_1795465228125.jpg';
 export {default as projectMindskinWeb} from './images/project_mindskin_web_1795465225886.jpg';
 export {default as projectRustTauriDesktop} from './images/project_rust_tauri_desktop_1795464007349.jpg';
