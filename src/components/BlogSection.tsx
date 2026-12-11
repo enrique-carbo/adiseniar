@@ -35,11 +35,9 @@ export function BlogSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-xs font-medium text-[#8A0E0E] dark:text-[#FCA5A5]">
-              Blog Técnico en Markdown (.md)
-            </p>
+            <p className="text-xs font-medium text-[#8A0E0E] dark:text-[#FCA5A5]">Blog</p>
             <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight text-[#111827] [text-wrap:balance] sm:text-4xl dark:text-white">
-              Artículos ligeros para compartir conocimiento y posicionar en buscadores.
+              Artículos de interés.
             </h2>
           </div>
 
