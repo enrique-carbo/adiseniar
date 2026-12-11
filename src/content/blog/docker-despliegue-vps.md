@@ -1,6 +1,6 @@
 ---
 title: Despliegue en producción con Docker en tu propio VPS
-description: Guía práctica para migrar aplicaciones web y APIs desde plataformas costosas hacia servidores propios usando Docker, Docker Compose y Traefik con SSL automático.
+description: Guía práctica para migrar aplicaciones web y APIs desde plataformas costosas hacia un VPS en la nube usando Docker, Docker Compose y Traefik con SSL automático.
 slug: docker-despliegue-vps
 date: 2026-11-12
 category: Cloud & Docker
@@ -39,4 +39,4 @@ EXPOSE 80
 
 ## Resultados reales en costos y velocidad
 
-Al consolidar aplicaciones en un VPS propio con Docker Compose, los clientes suelen reducir entre un 50% y un 70% su gasto mensual de infraestructura manteniendo despliegues con un solo `git push`.
+Al consolidar aplicaciones en un VPS con Docker Compose, los clientes suelen reducir entre un 50% y un 70% su gasto mensual de infraestructura manteniendo despliegues con un solo `git push`.

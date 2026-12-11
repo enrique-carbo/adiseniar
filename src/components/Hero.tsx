@@ -19,7 +19,7 @@ const CAPABILITY_STRIP = [
   {
     label: 'Despliegue Cloud',
     value: 'Docker · Traefik · VPS',
-    detail: 'Servidores propios con SSL y CI/CD reproducible',
+    detail: 'VPS en la nube con SSL y CI/CD reproducible',
   },
   {
     label: 'Diseño Gráfico + IA',

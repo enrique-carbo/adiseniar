@@ -70,7 +70,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Despliegue Cloud con Docker',
     subtitle: 'Docker · Traefik · Linux VPS',
     description:
-      'Puesta en producción autónoma en servidores propios. Contenerización reproducible, certificados SSL automáticos y respaldos sin depender de PaaS costosos.',
+      'Puesta en producción autónoma en VPS en la nube. Contenerización reproducible, certificados SSL automáticos y respaldos sin depender de PaaS costosos.',
     deliverables: [
       'Configuración integral de VPS con Docker y Docker Compose',
       'Pipelines CI/CD con despliegue continuo desde Git',
@@ -181,7 +181,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'Web & Cloud',
     year: '2025',
     summary:
-      'Consolidación de 6 servicios web, bases PostgreSQL y workers en un VPS propio con Docker, Traefik y despliegues automáticos.',
+      'Consolidación de 6 servicios web, bases PostgreSQL y workers en un VPS con Docker, Traefik y despliegues automáticos.',
     challenge:
       'La infraestructura previa dispersa en múltiples servicios PaaS generaba costos impredecibles y demoras en cada actualización.',
     solution:
@@ -348,7 +348,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     organization: 'Estudio Litoral Logística',
     projectType: 'Migración Cloud · Docker & Traefik',
     quote:
-      'Antes pagábamos tres servicios en la nube distintos y cada actualización era un riesgo. ADISENIAR unificó todo nuestro backend en un servidor propio con Docker y ahora desplegamos cambios en segundos con total estabilidad.',
+      'Antes pagábamos tres servicios en la nube distintos y cada actualización era un riesgo. ADISENIAR unificó todo nuestro backend en un VPS con Docker y ahora desplegamos cambios en segundos con total estabilidad.',
     resultMetric: '64% menos gasto mensual en hosting',
   },
   {

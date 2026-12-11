@@ -19,8 +19,8 @@ export function Services() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
-            Cada proyecto combina código limpio, infraestructura propia predecible y comunicación
-            visual clara sin intermediarios innecesarios.
+            Cada proyecto combina código limpio, infraestructura en la nube predecible y
+            comunicación visual clara sin intermediarios innecesarios.
           </p>
         </div>
 
