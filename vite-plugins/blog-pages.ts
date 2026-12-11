@@ -202,12 +202,18 @@ function buildArticleHtml(post: BlogPost, styles: string): string {
     <meta property="og:url" content="${escapeHtml(url)}" />
     <meta property="og:title" content="${escapeHtml(pageTitle)}" />
     <meta property="og:description" content="${escapeHtml(post.description)}" />
+    <meta property="og:image" content="${SITE_URL}/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escapeHtml(post.title)}" />
     <meta property="article:published_time" content="${escapeHtml(post.date)}" />
     <meta property="article:section" content="${escapeHtml(post.category)}" />
     ${post.keywords.map((keyword) => `<meta property="article:tag" content="${escapeHtml(keyword)}" />`).join('\n    ')}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(post.description)}" />
+    <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
+    <meta name="twitter:image:alt" content="${escapeHtml(post.title)}" />
     <script type="application/ld+json">${structuredData}</script>
     ${styles}
     <script>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página no encontrada | ADISENIAR</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('adiseniar-theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark))
+            document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html {
+        font-family:
+          'Plus Jakarta Sans',
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: #fafafa;
+        color: #111827;
+      }
+      html.dark {
+        background: #090d16;
+        color: #f3f4f6;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      main {
+        max-width: 32rem;
+        text-align: center;
+      }
+      img.logo {
+        width: 72px;
+        height: 72px;
+      }
+      html.dark img.logo {
+        filter: invert(1);
+      }
+      h1 {
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        font-size: clamp(4rem, 12vw, 6rem);
+        font-weight: 700;
+        line-height: 1;
+        margin: 24px 0 0;
+        letter-spacing: -0.03em;
+        color: #0b1f4b;
+      }
+      html.dark h1 {
+        color: #ffffff;
+      }
+      p.lead {
+        font-size: 1.0625rem;
+        line-height: 1.7;
+        color: #4b5563;
+        margin: 16px 0 0;
+      }
+      html.dark p.lead {
+        color: #d1d5db;
+      }
+      p.hint {
+        font-size: 0.875rem;
+        color: #6b7280;
+        margin: 8px 0 0;
+      }
+      html.dark p.hint {
+        color: #9ca3af;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 32px;
+      }
+      a.btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background-color 0.15s,
+          border-color 0.15s;
+      }
+      a.btn-primary {
+        background: #0b1f4b;
+        color: #fff;
+      }
+      a.btn-primary:hover {
+        background: #132e6b;
+      }
+      html.dark a.btn-primary {
+        background: #2563eb;
+      }
+      html.dark a.btn-primary:hover {
+        background: #3b82f6;
+      }
+      a.btn-ghost {
+        border: 1px solid #e5e7eb;
+        background: #fff;
+        color: #111827;
+      }
+      a.btn-ghost:hover {
+        border-color: rgba(11, 31, 75, 0.4);
+      }
+      html.dark a.btn-ghost {
+        border-color: #1f2937;
+        background: #161f30;
+        color: #f3f4f6;
+      }
+      html.dark a.btn-ghost:hover {
+        border-color: rgba(59, 130, 246, 0.5);
+      }
+      footer {
+        margin-top: 48px;
+        font-size: 0.75rem;
+        color: #9ca3af;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="/favicon.png" alt="Logo de ADISENIAR" width="72" height="72" />
+      <h1>404</h1>
+      <p class="lead">Esta página no existe o cambió de dirección.</p>
+      <p class="hint">Probá con uno de estos enlaces:</p>
+      <nav aria-label="Navegación del error 404">
+        <a class="btn btn-primary" href="/">Volver al inicio</a>
+        <a class="btn btn-ghost" href="/#blog">Ver el blog</a>
+        <a class="btn btn-ghost" href="/#portafolio">Portafolio</a>
+        <a class="btn btn-ghost" href="/#contacto">Contacto</a>
+      </nav>
+      <footer>© <span id="year"></span> ADISENIAR · adiseniar.com.ar</footer>
+    </main>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
