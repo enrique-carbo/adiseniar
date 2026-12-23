@@ -20,7 +20,9 @@ export function Portfolio() {
   const filteredProjects =
     activeFilter === 'Todos'
       ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((p) => p.category === activeFilter);
+      : PORTFOLIO_PROJECTS.filter((p) =>
+          activeFilter === 'Open Source' ? Boolean(p.openSource) : p.category === activeFilter,
+        );
 
   const featuredProjects = filteredProjects.filter((p) => p.featured);
   const secondaryProjects = filteredProjects.filter((p) => !p.featured);
@@ -108,6 +110,14 @@ export function Portfolio() {
                         <span aria-hidden="true">·</span>
                         <span>{project.category}</span>
                         <span aria-hidden="true">·</span>
+                        {project.openSource && (
+                          <>
+                            <span className="font-semibold text-[#0B1F4B] dark:text-[#93C5FD]">
+                              Open Source
+                            </span>
+                            <span aria-hidden="true">·</span>
+                          </>
+                        )}
                         <span className="font-mono tabular-nums">{project.year}</span>
                       </div>
 
@@ -197,9 +207,17 @@ export function Portfolio() {
                     </div>
 
                     <div className="p-6">
-                      <div className="flex items-center gap-2 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
                         <span>{project.category}</span>
                         <span aria-hidden="true">·</span>
+                        {project.openSource && (
+                          <>
+                            <span className="font-semibold text-[#0B1F4B] dark:text-[#93C5FD]">
+                              Open Source
+                            </span>
+                            <span aria-hidden="true">·</span>
+                          </>
+                        )}
                         <span className="font-mono tabular-nums">{project.year}</span>
                       </div>
 
@@ -254,8 +272,17 @@ export function Portfolio() {
           className="max-w-2xl"
         >
           <div className="pr-10">
-            <p className="text-xs font-medium text-[#6B7280] dark:text-[#9CA3AF]">
-              {selectedProject.category} <span aria-hidden="true">·</span>{' '}
+            <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6B7280] dark:text-[#9CA3AF]">
+              <span>{selectedProject.category}</span>
+              <span aria-hidden="true">·</span>
+              {selectedProject.openSource && (
+                <>
+                  <span className="font-semibold text-[#0B1F4B] dark:text-[#93C5FD]">
+                    Open Source
+                  </span>
+                  <span aria-hidden="true">·</span>
+                </>
+              )}
               <span className="font-mono tabular-nums">{selectedProject.year}</span>
             </p>
             <h3

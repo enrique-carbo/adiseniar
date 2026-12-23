@@ -105,7 +105,8 @@ export type PortfolioCategory =
 export interface PortfolioProject {
   id: string;
   title: string;
-  category: Exclude<PortfolioCategory, 'Todos'>;
+  category: Exclude<PortfolioCategory, 'Todos' | 'Open Source'>;
+  openSource?: boolean;
   year: string;
   featured?: boolean;
   summary: string;
@@ -123,7 +124,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'fichio-open-source',
     title: 'Fichio — Historia Clínica Digital Local-First',
-    category: 'Open Source',
+    category: 'Web & Cloud',
+    openSource: true,
     year: '2026',
     featured: true,
     summary:
@@ -163,6 +165,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'miscontroles-salud',
     title: 'MisControles — Seguimiento Clínico y Medicación Local-First',
     category: 'Escritorio Rust',
+    openSource: true,
     year: '2026',
     featured: true,
     summary:
@@ -184,6 +187,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'gastar-offline',
     title: 'GASTAR — Gestor de Gastos Personales Offline-First',
     category: 'Escritorio Rust',
+    openSource: true,
     year: '2026',
     featured: true,
     summary:
@@ -193,7 +197,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     solution:
       'Cliente Tauri en Rust sobre SQLite cifrado con SQLCipher (clave derivada con Argon2id), modelo de asientos origen → destino con monto siempre positivo, multi-moneda por libro y backups ZIP cifrados con AES-256-GCM y restauración transaccional.',
     outcome:
-      'Privacidad por arquitectura: cero servidores y cero telemetría, bloqueo inmediato que descarta la clave en memoria, cambio de contraseña sin re-cifrar en vivo y builds de Linux, Windows y Android desde CI.',
+      'Privacidad por arquitectura: cero servidores y cero telemetría, bloqueo inmediato que descarta la clave en memoria, cambio de contraseña sin re-cifrar en vivo y builds de Linux, Windows y Android desde CI. Proyecto open source.',
     stack: ['Rust', 'Tauri', 'SQLCipher', 'TypeScript', 'Tailwind CSS'],
     liveUrl: 'https://gastar.com.ar/',
     liveLabel: 'Visitar gastar.com.ar',
@@ -204,6 +208,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'cliniderm-clinimetria',
     title: 'CliniDerm — Clinimetría Dermatológica Offline-First',
     category: 'Web & Cloud',
+    openSource: true,
     year: '2026',
     summary:
       'Aplicación web offline-first para registrar evaluaciones clinimétricas dermatológicas por paciente, seguir su evolución longitudinal y exportar informes en PDF o Markdown. Los datos clínicos viven solo en el dispositivo, sin servidor, cuentas ni transmisión.',
@@ -212,7 +217,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     solution:
       'PWA con React 19, TypeScript estricto, Zustand y Dexie/IndexedDB: los datos clínicos viven solo en el dispositivo, las copias se exportan cifradas con AES-256-GCM y cada calculadora y el generador de PDF se cargan bajo demanda. Incluye escalas por patología, comparación contra visita basal (PASI 75/90), exportación CSV y de informes con paginación y descargo, interfaz español/inglés y tema claro/oscuro/sistema.',
     outcome:
-      'Evaluación clínica completa sin conexión, con historial longitudinal por paciente, copias cifradas con contraseña y restauración de backups antiguos. Funciona como apoyo a la decisión: los resultados no sustituyen el juicio clínico, el diagnóstico ni el tratamiento médico.',
+      'Evaluación clínica completa sin conexión, con historial longitudinal por paciente, copias cifradas con contraseña y restauración de backups antiguos. Proyecto open source. Funciona como apoyo a la decisión: los resultados no sustituyen el juicio clínico, el diagnóstico ni el tratamiento médico.',
     stack: [
       'React 19',
       'TypeScript',
