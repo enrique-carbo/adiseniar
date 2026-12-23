@@ -195,6 +195,7 @@ function buildArticleHtml(post: BlogPost, styles: string): string {
     <meta name="description" content="${escapeHtml(post.description)}" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="${escapeHtml(url)}" />
+    <link rel="alternate" type="application/rss+xml" title="ADISENIAR — Blog" href="/rss.xml" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="ADISENIAR" />
@@ -259,9 +260,12 @@ function buildArticleHtml(post: BlogPost, styles: string): string {
 }
 
 function buildSitemap(): string {
+  const posts = readPosts();
+  const newestPostDate = posts[0]?.date ?? new Date().toISOString().slice(0, 10);
   const urls = [
     {loc: `${SITE_URL}/`, lastmod: new Date().toISOString().slice(0, 10)},
-    ...readPosts().map((post) => ({
+    {loc: `${SITE_URL}/blog/`, lastmod: newestPostDate},
+    ...posts.map((post) => ({
       loc: `${SITE_URL}/blog/${post.slug}/`,
       lastmod: post.date,
     })),
@@ -276,6 +280,159 @@ function buildSitemap(): string {
 `;
 }
 
+const BLOG_LIST_DESCRIPTION =
+  'Artículos de interés sobre desarrollo web, Rust/Tauri, Docker en la nube y diseño gráfico con IA. Guías y notas de ADISENIAR.';
+
+function buildBlogIndexHtml(styles: string): string {
+  const posts = readPosts();
+  const url = `${SITE_URL}/blog/`;
+  const pageTitle = 'Blog — Artículos de interés | ADISENIAR';
+  const structuredData = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'Blog de ADISENIAR',
+    description: BLOG_LIST_DESCRIPTION,
+    url,
+    inLanguage: 'es-AR',
+    blogPost: posts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.description,
+      url: `${SITE_URL}/blog/${post.slug}/`,
+      datePublished: post.date,
+    })),
+  });
+
+  const cards = posts
+    .map(
+      (
+        post,
+      ) => `      <article class="rounded-2xl border border-[#E5E7EB] bg-[#FAFAFA] p-6 transition-colors hover:border-[#0B1F4B]/40 hover:bg-white dark:border-[#1F2937] dark:bg-[#111827] dark:hover:border-[#3B82F6]/40 dark:hover:bg-[#161F30]">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+          <span class="font-medium text-[#0B1F4B] dark:text-[#93C5FD]">${escapeHtml(post.category)}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="${escapeHtml(post.date)}" class="tabular-nums">${escapeHtml(formatDateEs(post.date))}</time>
+          <span aria-hidden="true">·</span>
+          <span class="tabular-nums">${escapeHtml(post.readingTime)} de lectura</span>
+        </div>
+        <h2 class="mt-3 font-display text-xl font-semibold tracking-tight text-[#111827] dark:text-white">
+          <a href="/blog/${escapeHtml(post.slug)}/" class="transition-colors hover:text-[#0B1F4B] dark:hover:text-[#93C5FD]">${escapeHtml(post.title)}</a>
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-[#4B5563] dark:text-[#D1D5DB]">${escapeHtml(post.description)}</p>
+        <div class="mt-5 border-t border-[#E5E7EB] pt-4 dark:border-[#1F2937]">
+          <a href="/blog/${escapeHtml(post.slug)}/" class="inline-flex items-center gap-1 text-xs font-semibold text-[#0B1F4B] whitespace-nowrap shrink-0 hover:text-[#8A0E0E] dark:text-[#93C5FD] dark:hover:text-[#FCA5A5]">Leer artículo →</a>
+        </div>
+      </article>`,
+    )
+    .join('\n');
+
+  return `<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${escapeHtml(pageTitle)}</title>
+    <meta name="description" content="${escapeHtml(BLOG_LIST_DESCRIPTION)}" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="${escapeHtml(url)}" />
+    <link rel="alternate" type="application/rss+xml" title="ADISENIAR — Blog" href="/rss.xml" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ADISENIAR" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content="${escapeHtml(url)}" />
+    <meta property="og:title" content="${escapeHtml(pageTitle)}" />
+    <meta property="og:description" content="${escapeHtml(BLOG_LIST_DESCRIPTION)}" />
+    <meta property="og:image" content="${SITE_URL}/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Blog de ADISENIAR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
+    <meta name="twitter:description" content="${escapeHtml(BLOG_LIST_DESCRIPTION)}" />
+    <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
+    <meta name="twitter:image:alt" content="Blog de ADISENIAR" />
+    <script type="application/ld+json">${structuredData}</script>
+    ${styles}
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('adiseniar-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAFAFA] text-[#111827] antialiased transition-colors duration-150 selection:bg-[#0B1F4B] selection:text-white dark:bg-[#090D16] dark:text-[#F3F4F6] dark:selection:bg-[#2563EB]">
+    <main class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <a href="/" class="inline-flex items-center gap-2 text-xs font-medium text-[#8A0E0E] underline decoration-[#8A0E0E]/30 underline-offset-4 dark:text-[#FCA5A5]">
+        ← Volver al inicio
+      </a>
+      <header class="mt-10 border-b border-[#E5E7EB] pb-8 dark:border-[#1F2937]">
+        <p class="text-xs font-medium text-[#8A0E0E] dark:text-[#FCA5A5]">Blog</p>
+        <h1 class="mt-2 font-display text-3xl font-bold tracking-tight text-[#111827] [text-wrap:balance] sm:text-4xl dark:text-white">Artículos de interés.</h1>
+        <p class="mt-4 text-[15px] leading-relaxed text-[#4B5563] dark:text-[#D1D5DB]">${escapeHtml(BLOG_LIST_DESCRIPTION)}</p>
+        <a href="/rss.xml" class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#0B1F4B] underline decoration-[#0B1F4B]/30 underline-offset-4 dark:text-[#93C5FD] dark:decoration-[#93C5FD]/30">Suscribirse por RSS</a>
+      </header>
+      <div class="mt-8 space-y-5">
+${cards}
+      </div>
+      <footer class="mt-12 border-t border-[#E5E7EB] pt-6 dark:border-[#1F2937]">
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="/#contacto" class="inline-flex min-h-[44px] items-center rounded-lg bg-[#0B1F4B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#132E6B] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6]">Consultar sobre estos temas</a>
+          <a href="/" class="inline-flex min-h-[44px] items-center rounded-lg border border-[#E5E7EB] px-5 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#F4F5F7] dark:border-[#1F2937] dark:text-[#F3F4F6] dark:hover:bg-[#161F30]">Volver al inicio</a>
+        </div>
+        <p class="mt-8 text-xs text-[#6B7280] dark:text-[#9CA3AF]">© ${new Date().getFullYear()} ADISENIAR. Todos los derechos reservados.</p>
+      </footer>
+    </main>
+  </body>
+</html>`;
+}
+
+function buildRssXml(): string {
+  const posts = readPosts();
+  const newestPostDate = posts[0]?.date;
+  const lastBuildDate = newestPostDate
+    ? new Date(newestPostDate).toUTCString()
+    : new Date().toUTCString();
+
+  const items = posts
+    .map((post) => {
+      const postUrl = `${SITE_URL}/blog/${post.slug}/`;
+      const content = markdownToHtml(post.content).replace(/]]>/g, ']]&gt;');
+      return `    <item>
+      <title>${escapeHtml(post.title)}</title>
+      <link>${escapeHtml(postUrl)}</link>
+      <guid isPermaLink="true">${escapeHtml(postUrl)}</guid>
+      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
+      <category>${escapeHtml(post.category)}</category>
+      <description>${escapeHtml(post.description)}</description>
+      <content:encoded><![CDATA[${content}]]></content:encoded>
+    </item>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>ADISENIAR — Blog</title>
+    <link>${SITE_URL}/blog/</link>
+    <description>${escapeHtml(BLOG_LIST_DESCRIPTION)}</description>
+    <language>es-AR</language>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
+    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>${SITE_URL}/og-image.png</url>
+      <title>ADISENIAR — Blog</title>
+      <link>${SITE_URL}/blog/</link>
+    </image>
+${items}
+  </channel>
+</rss>
+`;
+}
+
 export function blogPages(): Plugin {
   return {
     name: 'adiseniar-blog-pages',
@@ -287,6 +444,20 @@ export function blogPages(): Plugin {
           res.statusCode = 200;
           res.setHeader('Content-Type', 'application/xml; charset=utf-8');
           res.end(buildSitemap());
+          return;
+        }
+
+        if (pathname === '/rss.xml') {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+          res.end(buildRssXml());
+          return;
+        }
+
+        if (pathname === '/blog' || pathname === '/blog/') {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(buildBlogIndexHtml(DEV_STYLES));
           return;
         }
 
@@ -319,7 +490,12 @@ export function blogPages(): Plugin {
         fs.writeFileSync(path.join(outputDir, 'index.html'), buildArticleHtml(post, styles));
       }
 
+      const blogIndexDir = path.join(distDir, 'blog');
+      fs.mkdirSync(blogIndexDir, {recursive: true});
+      fs.writeFileSync(path.join(blogIndexDir, 'index.html'), buildBlogIndexHtml(styles));
+
       fs.writeFileSync(path.join(distDir, 'sitemap.xml'), buildSitemap());
+      fs.writeFileSync(path.join(distDir, 'rss.xml'), buildRssXml());
     },
   };
 }

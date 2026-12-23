@@ -161,6 +161,16 @@ export function BlogSection() {
             ))}
           </div>
         )}
+
+        <div className="mt-8 flex justify-center">
+          <a
+            href="/blog/"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] px-5 py-2.5 text-sm font-semibold text-[#0B1F4B] transition-colors hover:border-[#0B1F4B]/40 hover:bg-white dark:border-[#1F2937] dark:bg-[#111827] dark:text-[#93C5FD] dark:hover:border-[#3B82F6]/50 dark:hover:bg-[#161F30]"
+          >
+            Ver todos los artículos
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );
