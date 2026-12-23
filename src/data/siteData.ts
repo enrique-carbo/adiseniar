@@ -6,10 +6,12 @@ import {
   logoMono,
   projectAtopicaClinimetria,
   projectBlogSaludAstro,
+  projectClinidermApp,
   projectFichioHce,
   projectGastarApp,
   projectMedicinaEstiloVida,
   projectMindskinWeb,
+  projectMiscontrolesWeb,
   projectRustTauriDesktop,
   projectSimplexEcommerce,
   projectVitaltrackClinical,
@@ -158,10 +160,32 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Monitor de estudio mostrando interfaz de aplicación de escritorio construida con Rust y Tauri',
   },
   {
+    id: 'miscontroles-salud',
+    title: 'MisControles — Seguimiento Clínico y Medicación Local-First',
+    category: 'Escritorio Rust',
+    year: '2026',
+    featured: true,
+    summary:
+      'Controles clínicos y de medicación en un solo lugar. MisControles ayuda a llevar el seguimiento clínico diario de forma simple, privada y sin depender de internet, pensada para pacientes, cuidadores familiares y profesionales que la indican como apoyo domiciliario.',
+    challenge:
+      'Evitar cuadernos perdidos y mensajes dispersos en el grupo familiar cuando varias personas se relevan cuidando a un ser querido, sin subir información médica sensible a la nube ni perder el historial entre dispositivos.',
+    solution:
+      'Aplicación local-first para Android, Windows y Linux construida con Rust y Tauri: registro de tomas con motivo de omisión, controles de presión, glucemia, oxígeno, temperatura, peso, dolor y ánimo, notas para la consulta y roles de cuidador (Admin, Editor, Lector). Cada acceso usa PIN con huella opcional y los datos se guardan cifrados en el dispositivo con respaldo recuperable mediante frase de 12 palabras.',
+    outcome:
+      'Informe en PDF con gráficos de evolución o en Markdown listo para entregar al médico, relevo familiar ordenado y privacidad por arquitectura: sin cuenta ni nube. Proyecto gratuito y de código abierto bajo licencia AGPL-3.0.',
+    stack: ['Rust', 'Tauri', 'React', 'SQLCipher', 'AES-GCM', 'Argon2', 'Typst', 'Tailwind CSS'],
+    liveUrl: 'https://www.miscontroles.com.ar/',
+    liveLabel: 'Visitar MisControles',
+    image: projectMiscontrolesWeb,
+    imageAlt:
+      'Página de inicio de MisControles con el lema Controles clínicos y de medicación en un solo lugar',
+  },
+  {
     id: 'gastar-offline',
     title: 'GASTAR — Gestor de Gastos Personales Offline-First',
     category: 'Escritorio Rust',
     year: '2026',
+    featured: true,
     summary:
       'Aplicación de escritorio y móvil para ordenar finanzas personales por libros, árbol de cuentas y asientos con dirección. Sin nube, sin cuentas de usuario y con base SQLCipher cifrada por contraseña maestra.',
     challenge:
@@ -175,6 +199,36 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     liveLabel: 'Visitar gastar.com.ar',
     image: projectGastarApp,
     imageAlt: 'Panel de resumen de GASTAR con ingresos, gastos y árbol de saldos por cuenta',
+  },
+  {
+    id: 'cliniderm-clinimetria',
+    title: 'CliniDerm — Clinimetría Dermatológica Offline-First',
+    category: 'Web & Cloud',
+    year: '2026',
+    summary:
+      'Aplicación web offline-first para registrar evaluaciones clinimétricas dermatológicas por paciente, seguir su evolución longitudinal y exportar informes en PDF o Markdown. Los datos clínicos viven solo en el dispositivo, sin servidor, cuentas ni transmisión.',
+    challenge:
+      'Reunir en una sola herramienta escalas dermatológicas dispersas (PASI, EASI, SCORAD, SALT, IHS4, UAS7, GAGS, VASI y más) sin exponer datos clínicos sensibles a servidores externos ni perder el borrador de la evaluación en curso.',
+    solution:
+      'PWA con React 19, TypeScript estricto, Zustand y Dexie/IndexedDB: los datos clínicos viven solo en el dispositivo, las copias se exportan cifradas con AES-256-GCM y cada calculadora y el generador de PDF se cargan bajo demanda. Incluye escalas por patología, comparación contra visita basal (PASI 75/90), exportación CSV y de informes con paginación y descargo, interfaz español/inglés y tema claro/oscuro/sistema.',
+    outcome:
+      'Evaluación clínica completa sin conexión, con historial longitudinal por paciente, copias cifradas con contraseña y restauración de backups antiguos. Funciona como apoyo a la decisión: los resultados no sustituyen el juicio clínico, el diagnóstico ni el tratamiento médico.',
+    stack: [
+      'React 19',
+      'TypeScript',
+      'Vite 8',
+      'Tailwind CSS 4',
+      'Zustand',
+      'Dexie / IndexedDB',
+      'PWA + Workbox',
+      'jsPDF',
+      'react-i18next',
+    ],
+    liveUrl: 'https://clini-derm.pages.dev/',
+    liveLabel: 'Abrir CliniDerm',
+    image: projectClinidermApp,
+    imageAlt:
+      'Interfaz de CliniDerm mostrando la evaluación PASI de psoriasis con patologías y escalas dermatológicas',
   },
   {
     id: 'docker-cloud-cluster',

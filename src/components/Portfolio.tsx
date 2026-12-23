@@ -22,8 +22,8 @@ export function Portfolio() {
       ? PORTFOLIO_PROJECTS
       : PORTFOLIO_PROJECTS.filter((p) => p.category === activeFilter);
 
-  const featuredProject = filteredProjects.find((p) => p.featured);
-  const secondaryProjects = filteredProjects.filter((p) => p !== featuredProject);
+  const featuredProjects = filteredProjects.filter((p) => p.featured);
+  const secondaryProjects = filteredProjects.filter((p) => !p.featured);
 
   return (
     <section
@@ -68,141 +68,180 @@ export function Portfolio() {
           </div>
         </div>
 
-        {/* Featured Marquee Project (Fichio Open Source) */}
-        {featuredProject && (
-          <article className="mt-10 grid grid-cols-1 items-stretch overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#FAFAFA] lg:grid-cols-12 dark:border-[#1F2937] dark:bg-[#111827]">
-            <div className="aspect-[4/3] lg:aspect-auto lg:col-span-6 bg-[#F4F5F7] dark:bg-[#161F30]">
-              <ResilientImage
-                {...featuredProject.image}
-                sizes="(min-width: 1024px) 576px, 100vw"
-                alt={featuredProject.imageAlt}
-                className="h-full w-full object-cover"
-              />
-            </div>
-
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
-              <div>
-                <div className="flex items-center gap-2 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-                  <span className="font-semibold text-[#8A0E0E] dark:text-[#FCA5A5]">
-                    Proyecto Destacado
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{featuredProject.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums">{featuredProject.year}</span>
-                </div>
-
-                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl dark:text-white">
-                  {featuredProject.title}
-                </h3>
-
-                <p className="mt-3 text-[15px] leading-relaxed text-[#374151] dark:text-[#D1D5DB]">
-                  {featuredProject.summary}
-                </p>
-
-                <div className="mt-5 border-t border-[#E5E7EB] pt-4 dark:border-[#1F2937]">
-                  <p className="text-xs font-semibold text-[#111827] dark:text-white">
-                    Impacto técnico
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
-                    {featuredProject.outcome}
-                  </p>
-                </div>
-
-                <p className="mt-4 font-mono text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-                  {featuredProject.stack.join(' · ')}
-                </p>
-              </div>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                {featuredProject.liveUrl && (
-                  <a
-                    href={featuredProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0B1F4B] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#132E6B] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6]"
-                  >
-                    <span>{featuredProject.liveLabel || 'Visitar proyecto'}</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(featuredProject)}
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-semibold text-[#111827] whitespace-nowrap shrink-0 transition-colors hover:border-[#0B1F4B]/40 dark:border-[#1F2937] dark:bg-[#161F30] dark:text-[#F3F4F6] dark:hover:border-[#3B82F6]/50"
+        {/* Featured Projects Grid: Fichio full width, MisControles + GASTAR below */}
+        {featuredProjects.length > 0 && (
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {featuredProjects.map((project) => {
+              const isWide = project.id === 'fichio-open-source';
+              return (
+                <article
+                  key={project.id}
+                  className={`flex flex-col overflow-hidden rounded-2xl border border-[#0B1F4B]/20 bg-[#FAFAFA] transition-colors hover:border-[#0B1F4B]/40 dark:border-[#3B82F6]/25 dark:bg-[#111827] dark:hover:border-[#3B82F6]/50 ${
+                    isWide ? 'md:col-span-2 lg:flex-row' : ''
+                  }`}
                 >
-                  <span>Ver ficha técnica</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </article>
-        )}
-
-        {/* Secondary Projects Grid */}
-        {secondaryProjects.length > 0 && (
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {secondaryProjects.map((project) => (
-              <article
-                key={project.id}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white transition-colors hover:border-[#0B1F4B]/30 dark:border-[#1F2937] dark:bg-[#111827] dark:hover:border-[#3B82F6]/40"
-              >
-                <div>
-                  <div className="aspect-[4/3] overflow-hidden border-b border-[#E5E7EB] bg-[#F4F5F7] dark:border-[#1F2937] dark:bg-[#161F30]">
+                  <div
+                    className={`aspect-[4/3] overflow-hidden border-b border-[#E5E7EB] bg-[#F4F5F7] dark:border-[#1F2937] dark:bg-[#161F30] ${
+                      isWide ? 'lg:aspect-auto lg:w-1/2 lg:border-r lg:border-b-0' : ''
+                    }`}
+                  >
                     <ResilientImage
                       {...project.image}
-                      sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
+                      sizes={
+                        isWide
+                          ? '(min-width: 1024px) 576px, 100vw'
+                          : '(min-width: 768px) 50vw, 100vw'
+                      }
                       alt={project.imageAlt}
                       className="h-full w-full object-cover"
                     />
                   </div>
 
-                  <div className="p-6">
-                    <div className="flex items-center gap-2 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-                      <span>{project.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono tabular-nums">{project.year}</span>
+                  <div
+                    className={`flex flex-1 flex-col p-6 ${isWide ? 'sm:p-8 lg:w-1/2' : 'sm:p-7'}`}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                        <span className="font-semibold text-[#8A0E0E] dark:text-[#FCA5A5]">
+                          Proyecto Destacado
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{project.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums">{project.year}</span>
+                      </div>
+
+                      <h3
+                        className={`mt-3 font-display font-bold tracking-tight text-[#111827] dark:text-white ${
+                          isWide ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'
+                        }`}
+                      >
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-3 text-sm leading-relaxed text-[#374151] dark:text-[#D1D5DB]">
+                        {project.summary}
+                      </p>
+
+                      <div className="mt-4 border-t border-[#E5E7EB] pt-4 dark:border-[#1F2937]">
+                        <p className="text-xs font-semibold text-[#111827] dark:text-white">
+                          Impacto técnico
+                        </p>
+                        <p className="mt-1 text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
+                          {project.outcome}
+                        </p>
+                      </div>
+
+                      <p className="mt-4 font-mono text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                        {project.stack.join(' · ')}
+                      </p>
                     </div>
 
-                    <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-[#111827] dark:text-white">
-                      {project.title}
-                    </h3>
+                    <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0B1F4B] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#132E6B] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6]"
+                        >
+                          <span>{project.liveLabel || 'Visitar proyecto'}</span>
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      )}
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#4B5563] dark:text-[#D1D5DB]">
-                      {project.summary}
-                    </p>
-
-                    <p className="mt-4 font-mono text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-                      {project.stack.join(' · ')}
-                    </p>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-semibold text-[#111827] whitespace-nowrap shrink-0 transition-colors hover:border-[#0B1F4B]/40 dark:border-[#1F2937] dark:bg-[#161F30] dark:text-[#F3F4F6] dark:hover:border-[#3B82F6]/50"
+                      >
+                        <span>Ver ficha técnica</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
-                </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] px-6 py-4 dark:border-[#1F2937]">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1F4B] whitespace-nowrap shrink-0 transition-colors hover:text-[#8A0E0E] dark:text-[#93C5FD] dark:hover:text-[#FCA5A5]"
-                  >
-                    <span>Explorar arquitectura</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
+        {/* Secondary Projects Grid */}
+        {secondaryProjects.length > 0 && (
+          <div
+            className={
+              featuredProjects.length > 0
+                ? 'mt-14 border-t border-[#E5E7EB] pt-10 dark:border-[#1F2937]'
+                : 'mt-10'
+            }
+          >
+            {featuredProjects.length > 0 && (
+              <p className="mb-6 text-xs font-semibold tracking-[0.08em] text-[#6B7280] uppercase dark:text-[#9CA3AF]">
+                Más proyectos
+              </p>
+            )}
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {secondaryProjects.map((project) => (
+                <article
+                  key={project.id}
+                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white transition-colors hover:border-[#0B1F4B]/30 dark:border-[#1F2937] dark:bg-[#111827] dark:hover:border-[#3B82F6]/40"
+                >
+                  <div>
+                    <div className="aspect-[4/3] overflow-hidden border-b border-[#E5E7EB] bg-[#F4F5F7] dark:border-[#1F2937] dark:bg-[#161F30]">
+                      <ResilientImage
+                        {...project.image}
+                        sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
+                        alt={project.imageAlt}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
 
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B5563] whitespace-nowrap shrink-0 transition-colors hover:text-[#0B1F4B] dark:text-[#9CA3AF] dark:hover:text-white"
+                    <div className="p-6">
+                      <div className="flex items-center gap-2 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                        <span>{project.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums">{project.year}</span>
+                      </div>
+
+                      <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-[#111827] dark:text-white">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#4B5563] dark:text-[#D1D5DB]">
+                        {project.summary}
+                      </p>
+
+                      <p className="mt-4 font-mono text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                        {project.stack.join(' · ')}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] px-6 py-4 dark:border-[#1F2937]">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1F4B] whitespace-nowrap shrink-0 transition-colors hover:text-[#8A0E0E] dark:text-[#93C5FD] dark:hover:text-[#FCA5A5]"
                     >
-                      <span>{project.liveLabel || 'Abrir'}</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
+                      <span>Explorar arquitectura</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B5563] whitespace-nowrap shrink-0 transition-colors hover:text-[#0B1F4B] dark:text-[#9CA3AF] dark:hover:text-white"
+                      >
+                        <span>{project.liveLabel || 'Abrir'}</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         )}
       </div>

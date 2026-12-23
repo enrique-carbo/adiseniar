@@ -18,6 +18,10 @@ import projectRustTauriDesktop600 from './images/project_rust_tauri_desktop_1795
 import projectRustTauriDesktop1200 from './images/project_rust_tauri_desktop_1795464007349-1200.webp';
 import projectSimplexEcommerce600 from './images/project_simplex_ecommerce_1795465473381-600.webp';
 import projectSimplexEcommerce1200 from './images/project_simplex_ecommerce_1795465473381-1200.webp';
+import projectClinidermApp600 from './images/project_cliniderm_app-600.webp';
+import projectClinidermApp1200 from './images/project_cliniderm_app-1200.webp';
+import projectMiscontrolesWeb600 from './images/project_miscontroles_web-600.webp';
+import projectMiscontrolesWeb1200 from './images/project_miscontroles_web-1200.webp';
 import projectVitaltrackClinical600 from './images/project_vitaltrack_clinical_1795465474706-600.webp';
 import projectVitaltrackClinical1200 from './images/project_vitaltrack_clinical_1795465474706-1200.webp';
 
@@ -110,4 +114,18 @@ export const projectVitaltrackClinical: ImageAsset = {
   srcSet: `${projectVitaltrackClinical600} 600w, ${projectVitaltrackClinical1200} 1200w`,
   width: 1200,
   height: 896,
+};
+
+export const projectClinidermApp: ImageAsset = {
+  src: projectClinidermApp1200,
+  srcSet: `${projectClinidermApp600} 600w, ${projectClinidermApp1200} 1200w`,
+  width: 1200,
+  height: 900,
+};
+
+export const projectMiscontrolesWeb: ImageAsset = {
+  src: projectMiscontrolesWeb1200,
+  srcSet: `${projectMiscontrolesWeb600} 600w, ${projectMiscontrolesWeb1200} 1200w`,
+  width: 1200,
+  height: 900,
 };
