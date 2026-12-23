@@ -1,9 +1,9 @@
 // All visual assets are imported so Vite can fingerprint, hash and optimize them.
 // Referencing files by URL string ("public/") skips that pipeline.
 
-export {default as logoLight} from './brand/LogoColor1_41fe0af0.png';
-export {default as logoDark} from './brand/LogoBlanco_fde542c1.png';
-export {default as logoMono} from './brand/LogoNegroTransparente_72123c19.png';
+export {default as logoLight} from './brand/logo-light.webp';
+export {default as logoDark} from './brand/logo-dark.webp';
+export {default as logoMono} from './brand/logo-mono.webp';
 
 export {default as heroStudio} from './images/hero.jpg';
 export {default as serviceDockerInfra} from './images/service_docker_infra.jpg';

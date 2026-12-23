@@ -7,6 +7,12 @@ import type {BlogPost} from '../src/utils/blogCore.ts';
 const SITE_URL = 'https://adiseniar.com.ar';
 const BLOG_DIR = path.resolve(process.cwd(), 'src/content/blog');
 const DEV_STYLES = `<script type="module" src="/@vite/client"></script>\n    <script type="module" src="/src/index.css"></script>`;
+const FONT_LINKS = `<link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />`;
 
 const HTML_ESCAPES: Record<string, string> = {
   '&': '&amp;',
@@ -197,6 +203,7 @@ function buildArticleHtml(post: BlogPost, styles: string): string {
     <link rel="canonical" href="${escapeHtml(url)}" />
     <link rel="alternate" type="application/rss+xml" title="ADISENIAR — Blog" href="/rss.xml" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="ADISENIAR" />
     <meta property="og:locale" content="es_AR" />
@@ -216,6 +223,7 @@ function buildArticleHtml(post: BlogPost, styles: string): string {
     <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
     <meta name="twitter:image:alt" content="${escapeHtml(post.title)}" />
     <script type="application/ld+json">${structuredData}</script>
+    ${FONT_LINKS}
     ${styles}
     <script>
       (function () {
@@ -229,7 +237,7 @@ function buildArticleHtml(post: BlogPost, styles: string): string {
   </head>
   <body class="bg-[#FAFAFA] text-[#111827] antialiased transition-colors duration-150 selection:bg-[#0B1F4B] selection:text-white dark:bg-[#090D16] dark:text-[#F3F4F6] dark:selection:bg-[#2563EB]">
     <main class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
-      <a href="/#blog" class="inline-flex items-center gap-2 text-xs font-medium text-[#8A0E0E] underline decoration-[#8A0E0E]/30 underline-offset-4 dark:text-[#FCA5A5]">
+      <a href="/blog/" class="inline-flex items-center gap-2 text-xs font-medium text-[#8A0E0E] underline decoration-[#8A0E0E]/30 underline-offset-4 dark:text-[#FCA5A5]">
         ← Volver al blog
       </a>
       <header class="mt-10 border-b border-[#E5E7EB] pb-8 dark:border-[#1F2937]">
@@ -247,10 +255,9 @@ function buildArticleHtml(post: BlogPost, styles: string): string {
       ${markdownToHtml(post.content)}
       </article>
       <footer class="mt-12 border-t border-[#E5E7EB] pt-6 dark:border-[#1F2937]">
-        <p class="font-mono text-xs text-[#6B7280] dark:text-[#9CA3AF]">Keywords: ${escapeHtml(post.keywords.join(', '))}</p>
-        <div class="mt-5 flex flex-wrap items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <a href="/#contacto" class="inline-flex min-h-[44px] items-center rounded-lg bg-[#0B1F4B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#132E6B] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6]">Consultar sobre este tema</a>
-          <a href="/#blog" class="inline-flex min-h-[44px] items-center rounded-lg border border-[#E5E7EB] px-5 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#F4F5F7] dark:border-[#1F2937] dark:text-[#F3F4F6] dark:hover:bg-[#161F30]">Volver al blog</a>
+          <a href="/blog/" class="inline-flex min-h-[44px] items-center rounded-lg border border-[#E5E7EB] px-5 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#F4F5F7] dark:border-[#1F2937] dark:text-[#F3F4F6] dark:hover:bg-[#161F30]">Volver al blog</a>
         </div>
         <p class="mt-8 text-xs text-[#6B7280] dark:text-[#9CA3AF]">© ${new Date().getFullYear()} ADISENIAR. Todos los derechos reservados.</p>
       </footer>
@@ -337,6 +344,7 @@ function buildBlogIndexHtml(styles: string): string {
     <link rel="canonical" href="${escapeHtml(url)}" />
     <link rel="alternate" type="application/rss+xml" title="ADISENIAR — Blog" href="/rss.xml" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ADISENIAR" />
     <meta property="og:locale" content="es_AR" />
@@ -353,6 +361,7 @@ function buildBlogIndexHtml(styles: string): string {
     <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
     <meta name="twitter:image:alt" content="Blog de ADISENIAR" />
     <script type="application/ld+json">${structuredData}</script>
+    ${FONT_LINKS}
     ${styles}
     <script>
       (function () {

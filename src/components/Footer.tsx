@@ -39,7 +39,7 @@ export function Footer({theme, onToggleTheme}: FooterProps) {
               Testimonios
             </a>
             <a href="#blog" className="hover:text-[#0B1F4B] dark:hover:text-white">
-              Blog .md
+              Blog
             </a>
             <a
               href="https://fichio.com.ar/"
