@@ -11,13 +11,19 @@ export function BrandLogo({className = 'h-7 w-7', priority = false}: BrandLogoPr
     <span className={`relative inline-flex shrink-0 items-center justify-center ${className}`}>
       <ResilientImage
         src={BRAND_LOGO_LIGHT}
-        alt="Logo de ADISENIAR"
+        width={96}
+        height={96}
+        alt=""
+        fallbackLabel="ADISENIAR"
         className="block h-full w-full object-contain dark:hidden"
         priority={priority}
       />
       <ResilientImage
         src={BRAND_LOGO_DARK}
-        alt="Logo de ADISENIAR"
+        width={96}
+        height={96}
+        alt=""
+        fallbackLabel="ADISENIAR"
         className="hidden h-full w-full object-contain dark:block"
         priority={priority}
       />

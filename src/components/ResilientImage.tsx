@@ -3,6 +3,10 @@ import {Layers} from 'lucide-react';
 
 interface ResilientImageProps {
   src: string;
+  srcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
   alt: string;
   className?: string;
   fallbackLabel?: string;
@@ -11,6 +15,10 @@ interface ResilientImageProps {
 
 export function ResilientImage({
   src,
+  srcSet,
+  sizes,
+  width,
+  height,
   alt,
   className = '',
   fallbackLabel,
@@ -36,10 +44,15 @@ export function ResilientImage({
   return (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={sizes}
+      width={width}
+      height={height}
       alt={alt}
       referrerPolicy="no-referrer"
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
+      fetchPriority={priority ? 'high' : undefined}
       onError={() => setHasError(true)}
       className={className}
     />

@@ -15,8 +15,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111827] transition-colors duration-150 dark:bg-[#090D16] dark:text-[#F3F4F6]">
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-[#0B1F4B] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Saltar al contenido
+      </a>
       <Navbar />
-      <main>
+      <main id="contenido">
         <Hero theme={theme} onToggleTheme={toggleTheme} />
         <Services />
         <Portfolio />

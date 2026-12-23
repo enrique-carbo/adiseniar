@@ -43,7 +43,7 @@ export function Portfolio() {
 
           {/* Interactive Filter Tabs (Functional Controls) */}
           <div
-            role="tablist"
+            role="group"
             aria-label="Filtrar proyectos por especialidad"
             className="flex flex-wrap items-center gap-1 rounded-xl border border-[#E5E7EB] bg-[#F4F5F7] p-1 dark:border-[#1F2937] dark:bg-[#111827]"
           >
@@ -53,8 +53,7 @@ export function Portfolio() {
                 <button
                   key={category}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   onClick={() => setActiveFilter(category)}
                   className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                     isActive
@@ -74,7 +73,8 @@ export function Portfolio() {
           <article className="mt-10 grid grid-cols-1 items-stretch overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#FAFAFA] lg:grid-cols-12 dark:border-[#1F2937] dark:bg-[#111827]">
             <div className="aspect-[4/3] lg:aspect-auto lg:col-span-6 bg-[#F4F5F7] dark:bg-[#161F30]">
               <ResilientImage
-                src={featuredProject.image}
+                {...featuredProject.image}
+                sizes="(min-width: 1024px) 576px, 100vw"
                 alt={featuredProject.imageAlt}
                 className="h-full w-full object-cover"
               />
@@ -151,7 +151,8 @@ export function Portfolio() {
                 <div>
                   <div className="aspect-[4/3] overflow-hidden border-b border-[#E5E7EB] bg-[#F4F5F7] dark:border-[#1F2937] dark:bg-[#161F30]">
                     <ResilientImage
-                      src={project.image}
+                      {...project.image}
+                      sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
                       alt={project.imageAlt}
                       className="h-full w-full object-cover"
                     />
@@ -228,7 +229,8 @@ export function Portfolio() {
 
           <div className="mt-5 aspect-[4/3] overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F4F5F7] dark:border-[#1F2937] dark:bg-[#161F30]">
             <ResilientImage
-              src={selectedProject.image}
+              {...selectedProject.image}
+              sizes="(min-width: 768px) 608px, 100vw"
               alt={selectedProject.imageAlt}
               className="h-full w-full object-cover"
             />

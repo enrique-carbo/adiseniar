@@ -1,3 +1,4 @@
+import type {ImageAsset} from '../assets';
 import {
   heroStudio,
   logoDark,
@@ -35,7 +36,7 @@ export interface ServiceItem {
   description: string;
   deliverables: string[];
   spanClass: string;
-  image?: string;
+  image?: ImageAsset;
   imageAlt?: string;
 }
 
@@ -112,7 +113,7 @@ export interface PortfolioProject {
   stack: string[];
   liveUrl?: string;
   liveLabel?: string;
-  image: string;
+  image: ImageAsset;
   imageAlt: string;
 }
 

@@ -177,6 +177,7 @@ export function ContactSection() {
 
                   {error && (
                     <div
+                      id="contact-error"
                       role="alert"
                       className="rounded-lg border border-[#8A0E0E]/30 bg-[#8A0E0E]/5 px-4 py-3 text-xs font-medium text-[#8A0E0E] dark:border-[#FCA5A5]/30 dark:bg-[#FCA5A5]/10 dark:text-[#FCA5A5]"
                     >
@@ -194,12 +195,16 @@ export function ContactSection() {
                       </label>
                       <input
                         id="contact-name"
+                        name="name"
                         type="text"
+                        autoComplete="name"
                         required
+                        aria-invalid={Boolean(error) && !name.trim()}
+                        aria-describedby={error ? 'contact-error' : undefined}
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Ej. Laura Gómez"
-                        className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] px-3.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#0B1F4B] focus:bg-white focus:outline-none dark:border-[#1F2937] dark:bg-[#0D1320] dark:text-[#F3F4F6] dark:placeholder:text-[#6B7280] dark:focus:border-[#3B82F6] dark:focus:bg-[#161F30]"
+                        className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] px-3.5 text-sm text-[#111827] placeholder:text-[#6B7280] focus:border-[#0B1F4B] focus:bg-white focus:outline-none dark:border-[#1F2937] dark:bg-[#0D1320] dark:text-[#F3F4F6] dark:placeholder:text-[#9CA3AF] dark:focus:border-[#3B82F6] dark:focus:bg-[#161F30]"
                       />
                     </div>
 
@@ -212,12 +217,15 @@ export function ContactSection() {
                       </label>
                       <input
                         id="contact-info"
+                        name="contact"
                         type="text"
                         required
+                        aria-invalid={Boolean(error) && !contact.trim()}
+                        aria-describedby={error ? 'contact-error' : undefined}
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
                         placeholder="tu@empresa.com o +54..."
-                        className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] px-3.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#0B1F4B] focus:bg-white focus:outline-none dark:border-[#1F2937] dark:bg-[#0D1320] dark:text-[#F3F4F6] dark:placeholder:text-[#6B7280] dark:focus:border-[#3B82F6] dark:focus:bg-[#161F30]"
+                        className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] px-3.5 text-sm text-[#111827] placeholder:text-[#6B7280] focus:border-[#0B1F4B] focus:bg-white focus:outline-none dark:border-[#1F2937] dark:bg-[#0D1320] dark:text-[#F3F4F6] dark:placeholder:text-[#9CA3AF] dark:focus:border-[#3B82F6] dark:focus:bg-[#161F30]"
                       />
                     </div>
                   </div>
@@ -231,6 +239,7 @@ export function ContactSection() {
                     </label>
                     <select
                       id="contact-type"
+                      name="projectType"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
                       className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] px-3.5 text-sm text-[#111827] focus:border-[#0B1F4B] focus:bg-white focus:outline-none dark:border-[#1F2937] dark:bg-[#0D1320] dark:text-[#F3F4F6] dark:focus:border-[#3B82F6] dark:focus:bg-[#161F30]"
@@ -252,12 +261,15 @@ export function ContactSection() {
                     </label>
                     <textarea
                       id="contact-message"
+                      name="message"
                       required
+                      aria-invalid={Boolean(error) && !message.trim()}
+                      aria-describedby={error ? 'contact-error' : undefined}
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Describe brevemente el objetivo, plazos estimados o si ya cuentas con un servidor o diseño previo..."
-                      className="mt-1.5 w-full rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] p-3.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#0B1F4B] focus:bg-white focus:outline-none dark:border-[#1F2937] dark:bg-[#0D1320] dark:text-[#F3F4F6] dark:placeholder:text-[#6B7280] dark:focus:border-[#3B82F6] dark:focus:bg-[#161F30]"
+                      className="mt-1.5 w-full rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] p-3.5 text-sm text-[#111827] placeholder:text-[#6B7280] focus:border-[#0B1F4B] focus:bg-white focus:outline-none dark:border-[#1F2937] dark:bg-[#0D1320] dark:text-[#F3F4F6] dark:placeholder:text-[#9CA3AF] dark:focus:border-[#3B82F6] dark:focus:bg-[#161F30]"
                     />
                   </div>
 

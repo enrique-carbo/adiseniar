@@ -52,7 +52,8 @@ export function Services() {
                 {service.image && (
                   <div className="mt-5 aspect-[4/3] overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F4F5F7] dark:border-[#1F2937] dark:bg-[#161F30]">
                     <ResilientImage
-                      src={service.image}
+                      {...service.image}
+                      sizes="(min-width: 1024px) 384px, 100vw"
                       alt={service.imageAlt || service.title}
                       className="h-full w-full object-cover"
                     />

@@ -8,10 +8,6 @@
       name="description"
       content="ADISENIAR: software web de alto rendimiento, apps de escritorio en Rust y Tauri, despliegue cloud con Docker, y diseño gráfico potenciado con IA."
     />
-    <meta
-      name="keywords"
-      content="ADISENIAR, desarrollo web, React, TypeScript, Rust, Tauri, Docker, Traefik, diseño gráfico IA, fichio, open source, Argentina"
-    />
     <meta name="author" content="ADISENIAR" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://adiseniar.com.ar/" />
@@ -28,7 +24,7 @@
     />
     <meta
       property="og:description"
-      content="Software web rápido, aplicaciones de escritorio con Rust y Tauri, servidores con Docker y diseño visual asistido por IA."
+      content="ADISENIAR: software web de alto rendimiento, apps de escritorio en Rust y Tauri, despliegue cloud con Docker, y diseño gráfico potenciado con IA."
     />
     <meta property="og:image" content="https://adiseniar.com.ar/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -46,7 +42,7 @@
     />
     <meta
       name="twitter:description"
-      content="Software web rápido, aplicaciones de escritorio con Rust y Tauri, servidores con Docker y diseño visual asistido por IA."
+      content="ADISENIAR: software web de alto rendimiento, apps de escritorio en Rust y Tauri, despliegue cloud con Docker, y diseño gráfico potenciado con IA."
     />
     <meta name="twitter:image" content="https://adiseniar.com.ar/og-image.png" />
     <meta
@@ -58,11 +54,19 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Fonts: Bricolage Grotesque (Display), Plus Jakarta Sans (Body), JetBrains Mono (Code/Specs) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
     <!-- Schema.org Structured Data -->
@@ -70,11 +74,20 @@
       {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
+        "@id": "https://adiseniar.com.ar/#organization",
         "name": "ADISENIAR",
+        "url": "https://adiseniar.com.ar/",
         "description": "Desarrollo de software web, aplicaciones de escritorio con Rust y Tauri, despliegue cloud con Docker, y diseño gráfico potenciado con IA.",
         "email": "adiseniar@gmail.com",
         "telephone": "+54-9-343-471-8183",
+        "image": "https://adiseniar.com.ar/og-image.png",
+        "logo": "https://adiseniar.com.ar/apple-touch-icon.png",
         "areaServed": "Worldwide",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Entre Ríos",
+          "addressCountry": "AR"
+        },
         "knowsAbout": [
           "React",
           "TypeScript",
@@ -89,18 +102,7 @@
         "sameAs": ["https://fichio.com.ar/"]
       }
     </script>
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('adiseniar-theme');
-          var prefersDark =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body
     class="bg-[#FAFAFA] text-[#111827] antialiased transition-colors duration-150 selection:bg-[#0B1F4B] selection:text-white dark:bg-[#090D16] dark:text-[#F3F4F6] dark:selection:bg-[#2563EB]"

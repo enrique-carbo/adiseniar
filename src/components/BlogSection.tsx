@@ -54,7 +54,7 @@ export function BlogSection() {
 
         <div className="mt-8 flex flex-col justify-between gap-4 border-y border-[#E5E7EB] py-4 md:flex-row md:items-center dark:border-[#1F2937]">
           <div
-            role="tablist"
+            role="group"
             aria-label="Filtrar artículos por categoría"
             className="flex flex-wrap items-center gap-1 rounded-xl border border-[#E5E7EB] bg-[#F4F5F7] p-1 dark:border-[#1F2937] dark:bg-[#111827]"
           >
@@ -64,8 +64,7 @@ export function BlogSection() {
                 <button
                   key={category}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   onClick={() => setSelectedCategory(category)}
                   className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                     isActive

@@ -53,10 +53,7 @@ export function Hero({theme, onToggleTheme}: HeroProps) {
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
-              <h1
-                className="max-w-2xl font-display font-bold tracking-tight text-[#111827] [text-balance] dark:text-white"
-                style={{fontSize: 'clamp(2.25rem, 4vw, 3.5rem)', lineHeight: 1.08}}
-              >
+              <h1 className="max-w-2xl font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.08] font-bold tracking-tight text-[#111827] [text-balance] dark:text-white">
                 Software veloz, despliegues autónomos y diseño visual con criterio.
               </h1>
 
@@ -109,7 +106,8 @@ export function Hero({theme, onToggleTheme}: HeroProps) {
           <div className="lg:col-span-6">
             <div className="h-full min-h-65 overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#F4F5F7] dark:border-[#1F2937] dark:bg-[#111827]">
               <ResilientImage
-                src={heroStudio}
+                {...heroStudio}
+                sizes="(min-width: 1024px) 576px, 100vw"
                 alt="Estación de trabajo minimalista de ADISENIAR para desarrollo web, Rust y diseño gráfico"
                 className="h-full w-full object-cover"
                 fallbackLabel="Estudio técnico y creativo ADISENIAR"

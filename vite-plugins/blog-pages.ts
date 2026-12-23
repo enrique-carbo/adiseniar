@@ -5,14 +5,12 @@ import {formatDateEs, parseMarkdownFile} from '../src/utils/blogCore.ts';
 import type {BlogPost} from '../src/utils/blogCore.ts';
 
 const SITE_URL = 'https://adiseniar.com.ar';
+const SITE_IMAGE = `${SITE_URL}/og-image.png`;
+const SITE_LOGO = `${SITE_URL}/apple-touch-icon.png`;
 const BLOG_DIR = path.resolve(process.cwd(), 'src/content/blog');
 const DEV_STYLES = `<script type="module" src="/@vite/client"></script>\n    <script type="module" src="/src/index.css"></script>`;
-const FONT_LINKS = `<link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />`;
+const FONT_PRELOADS = `<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />`;
 
 const HTML_ESCAPES: Record<string, string> = {
   '&': '&amp;',
@@ -183,13 +181,27 @@ function buildArticleHtml(post: BlogPost, styles: string): string {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
+    image: SITE_IMAGE,
     datePublished: post.date,
     dateModified: post.date,
-    author: {'@type': 'Organization', name: 'ADISENIAR'},
-    publisher: {'@type': 'Organization', name: 'ADISENIAR'},
+    author: {'@type': 'Organization', name: 'ADISENIAR', url: `${SITE_URL}/`},
+    publisher: {
+      '@type': 'Organization',
+      name: 'ADISENIAR',
+      logo: {'@type': 'ImageObject', url: SITE_LOGO},
+    },
     keywords: post.keywords.join(', '),
-    mainEntityOfPage: url,
+    mainEntityOfPage: {'@type': 'WebPage', '@id': url},
     url,
+  });
+  const breadcrumbData = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/`},
+      {'@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog/`},
+      {'@type': 'ListItem', position: 3, name: post.title, item: url},
+    ],
   });
 
   return `<!doctype html>
@@ -223,17 +235,10 @@ function buildArticleHtml(post: BlogPost, styles: string): string {
     <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
     <meta name="twitter:image:alt" content="${escapeHtml(post.title)}" />
     <script type="application/ld+json">${structuredData}</script>
-    ${FONT_LINKS}
+    <script type="application/ld+json">${breadcrumbData}</script>
+    ${FONT_PRELOADS}
     ${styles}
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('adiseniar-theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body class="bg-[#FAFAFA] text-[#111827] antialiased transition-colors duration-150 selection:bg-[#0B1F4B] selection:text-white dark:bg-[#090D16] dark:text-[#F3F4F6] dark:selection:bg-[#2563EB]">
     <main class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
@@ -301,13 +306,27 @@ function buildBlogIndexHtml(styles: string): string {
     description: BLOG_LIST_DESCRIPTION,
     url,
     inLanguage: 'es-AR',
+    publisher: {
+      '@type': 'Organization',
+      name: 'ADISENIAR',
+      logo: {'@type': 'ImageObject', url: SITE_LOGO},
+    },
     blogPost: posts.map((post) => ({
       '@type': 'BlogPosting',
       headline: post.title,
       description: post.description,
+      image: SITE_IMAGE,
       url: `${SITE_URL}/blog/${post.slug}/`,
       datePublished: post.date,
     })),
+  });
+  const breadcrumbData = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/`},
+      {'@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog/`},
+    ],
   });
 
   const cards = posts
@@ -361,17 +380,10 @@ function buildBlogIndexHtml(styles: string): string {
     <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
     <meta name="twitter:image:alt" content="Blog de ADISENIAR" />
     <script type="application/ld+json">${structuredData}</script>
-    ${FONT_LINKS}
+    <script type="application/ld+json">${breadcrumbData}</script>
+    ${FONT_PRELOADS}
     ${styles}
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('adiseniar-theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body class="bg-[#FAFAFA] text-[#111827] antialiased transition-colors duration-150 selection:bg-[#0B1F4B] selection:text-white dark:bg-[#090D16] dark:text-[#F3F4F6] dark:selection:bg-[#2563EB]">
     <main class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">

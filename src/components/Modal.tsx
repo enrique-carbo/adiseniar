@@ -1,5 +1,6 @@
 import {useEffect, useRef} from 'react';
 import type {ReactNode} from 'react';
+import {createPortal} from 'react-dom';
 import {X} from 'lucide-react';
 
 interface ModalProps {
@@ -24,7 +25,12 @@ export function Modal({onClose, labelledBy, children, className = 'max-w-2xl'}: 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
+    const root = document.getElementById('root');
     document.body.style.overflow = 'hidden';
+    if (root) {
+      root.setAttribute('inert', '');
+      root.setAttribute('aria-hidden', 'true');
+    }
     closeRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -53,11 +59,15 @@ export function Modal({onClose, labelledBy, children, className = 'max-w-2xl'}: 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      if (root) {
+        root.removeAttribute('inert');
+        root.removeAttribute('aria-hidden');
+      }
       previouslyFocused?.focus();
     };
   }, []);
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
       onMouseDown={(event) => {
@@ -82,6 +92,7 @@ export function Modal({onClose, labelledBy, children, className = 'max-w-2xl'}: 
         </button>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

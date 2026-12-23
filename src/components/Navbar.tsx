@@ -58,6 +58,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#111827] md:hidden dark:border-[#1F2937] dark:bg-[#111827] dark:text-[#F3F4F6]"
           >
@@ -68,7 +69,10 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E5E7EB] bg-white px-4 py-4 md:hidden dark:border-[#1F2937] dark:bg-[#111827]">
+        <div
+          id="mobile-menu"
+          className="border-t border-[#E5E7EB] bg-white px-4 py-4 md:hidden dark:border-[#1F2937] dark:bg-[#111827]"
+        >
           <nav aria-label="Menú móvil" className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
               <a
